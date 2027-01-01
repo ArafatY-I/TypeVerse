@@ -1,0 +1,15 @@
+# TypeVerse
+A colourful typing improvement platform (React, JavaScript, Vite, CSS).
+
+**Status:** Stage 0. Dashboard shell only; no typing features yet.
+
+## Run locally
+Needs a recent Node.js (see `engines` in `node_modules/vite/package.json`).
+
+    npm install
+    npm run dev      # development server
+    npm run build    # production build into dist/
+    npm run preview  # view that build
+
+## Docs
+See `docs/`: product spec, architecture, decisions, progress. Read PROGRESS.md before each session.
