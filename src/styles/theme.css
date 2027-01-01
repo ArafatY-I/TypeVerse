@@ -1,0 +1,16 @@
+/* Colours live here. Change a value once and the whole app follows. */
+:root {
+  color-scheme: dark;
+  --bg: #14132b; --surface: #1f1d3d; --text: #f2f1ff; --muted: #b5b2d6; --line: #35325e;
+  --cyan: #38d6ee; --purple: #a78bfa; --orange: #ffa24c; --green: #4ade80; --pink: #f472b6;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f3f4ff; --surface: #ffffff; --text: #1c1a38; --muted: #55527a; --line: #d9dbf2;
+  --cyan: #0e7490; --purple: #6d28d9; --orange: #b45309; --green: #15803d; --pink: #be185d;
+}
+.cyan { --accent: var(--cyan); }
+.purple { --accent: var(--purple); }
+.orange { --accent: var(--orange); }
+.green { --accent: var(--green); }
+.pink { --accent: var(--pink); }

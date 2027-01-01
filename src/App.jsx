@@ -1,0 +1,23 @@
+import Sidebar from './components/layout/Sidebar.jsx';
+import TopNav from './components/layout/TopNav.jsx';
+import Dashboard from './pages/Dashboard.jsx';
+import PlaceholderPage from './pages/PlaceholderPage.jsx';
+import useHashPage from './hooks/useHashPage.js';
+import useTheme from './hooks/useTheme.js';
+import { findPage } from './data/pages.js';
+
+export default function App() {
+  const pageId = useHashPage();
+  const { theme, toggleTheme } = useTheme();
+  const page = findPage(pageId);
+
+  return (
+    <div className="app">
+      <TopNav theme={theme} onToggleTheme={toggleTheme} />
+      <Sidebar activeId={page.id} />
+      <main className="content">
+        {page.id === 'dashboard' ? <Dashboard /> : <PlaceholderPage page={page} />}
+      </main>
+    </div>
+  );
+}
