@@ -3,6 +3,7 @@ import TopNav from './components/layout/TopNav.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import FreePractice from './pages/FreePractice.jsx';
 import SpeedTest from './pages/SpeedTest.jsx';
+import GuidedPractice from './pages/GuidedPractice.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import useHashPage from './hooks/useHashPage.js';
 import useTheme from './hooks/useTheme.js';
@@ -21,6 +22,7 @@ export default function App() {
         {page.id === 'dashboard' ? <Dashboard />
           : page.id === 'free' ? <FreePractice />
           : page.id === 'speed' ? <SpeedTest />
+          : page.id === 'guided' ? <GuidedPractice />
           : <PlaceholderPage page={page} />}
       </main>
     </div>

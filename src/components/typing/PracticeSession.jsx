@@ -1,10 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import useTypingSession from '../../hooks/useTypingSession.js';
 import TypingText from './TypingText.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
 import formatTime from './formatTime.js';
 
-export default function PracticeSession({ text, mode, onRestart, onChooseAnother, limitMs, onFinish, resultProps }) {
+export default function PracticeSession({ text, mode, onRestart, onChooseAnother, limitMs, onFinish, resultProps, renderKeyboard }) {
+  const [pressed, setPressed] = useState(null); // last physical key, for the keyboard
   const { session, stats, type, backspace, pause, resume } = useTypingSession(text, mode, limitMs);
   const boxRef = useRef(null);
   const paused = session.status === 'paused';
@@ -23,6 +24,8 @@ export default function PracticeSession({ text, mode, onRestart, onChooseAnother
   const time = limitMs ? Math.ceil((limitMs - stats.ms) / 1000) * 1000 : stats.ms;
 
   function handleKeyDown(event) {
+    const wrong = event.key.length === 1 && event.key !== text[session.typed.length];
+    if (renderKeyboard && !paused) setPressed({ code: event.code, wrong });
     if (event.ctrlKey || event.metaKey || event.altKey) return; // keep browser shortcuts
     if (event.key === 'Escape') pause();
     else if (event.key === 'Backspace') { event.preventDefault(); backspace(); }
@@ -51,6 +54,7 @@ export default function PracticeSession({ text, mode, onRestart, onChooseAnother
         className={`typing-box ${session.rejected ? 'rejected' : ''}`} onKeyDown={handleKeyDown}>
         <TypingText target={text} typed={session.typed} />
       </div>
+      {renderKeyboard?.({ nextChar: text[session.typed.length], pressed })}
       <p role="status" className="hint">
         {paused ? 'Paused. Press Resume to continue.'
           : session.rejected ? 'Wrong key. Try again.'

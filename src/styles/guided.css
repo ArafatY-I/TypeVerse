@@ -1,0 +1,26 @@
+.guided { max-width: 960px; margin: 0 auto; }
+.guided h1, .guided h2, .guided .stats dd { color: var(--purple); }
+.guided h2 { font-size: 1.2rem; margin: 24px 0 10px; }
+.exercise-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+button.exercise { display: flex; flex-direction: column; gap: 6px; text-align: left; padding: 16px; border-radius: 14px; border-top: 4px solid var(--purple); transition: background .15s; }
+button.exercise:hover { background: color-mix(in srgb, var(--purple) 18%, var(--surface)); }
+.exercise span { color: var(--muted); font-size: .9rem; }
+.guided .typing-box:focus { border-color: var(--purple); }
+button[aria-pressed='true'] { border-color: var(--purple); color: var(--purple); }
+
+.keyboard-wrap { width: 100%; margin: 12px auto; container-type: inline-size; }
+.keyboard { display: flex; flex-direction: column; gap: .6cqw; }
+.key-row { display: flex; gap: .6cqw; justify-content: center; }
+.key { flex: 1 1 0; min-width: 0; height: 6cqw; display: grid; place-items: center; overflow: hidden; white-space: nowrap; font-size: 1.6cqw; border-radius: .8cqw; background: var(--surface); border: 1px solid var(--line); border-bottom: .6cqw solid var(--finger); }
+.key-row:last-child .key { max-width: 45%; }
+.finger-lp, .finger-rp { --finger: var(--pink); }
+.finger-lr, .finger-rr { --finger: var(--orange); }
+.finger-lm, .finger-rm { --finger: var(--green); }
+.finger-li, .finger-ri { --finger: var(--cyan); }
+.finger-th { --finger: var(--purple); }
+.key.next { background: var(--purple); color: var(--bg); font-weight: 600; }
+.key.hit { background: color-mix(in srgb, var(--cyan) 55%, var(--surface)); color: var(--text); }
+.key.miss { background: var(--red); color: var(--bg); }
+.hands { display: block; width: 55%; margin: 10px auto 0; }
+.hands rect { fill: var(--line); }
+.hands rect.on { fill: var(--purple); }
