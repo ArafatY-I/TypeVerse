@@ -12,13 +12,9 @@
       styles/             theme.css (colours), layout.css (everything else)
 
 Flow: URL hash -> useHashPage -> App -> page component.
-State: local React state; theme saved in localStorage.
+State: local React state; theme and keyboard preferences saved in localStorage.
 
-## Not implemented
-Typing engine, racing, Firebase, database, statistics, automated tests.
-Planned: typing logic will live apart from UI components so it can be tested.
-
-## Typing engine (Stage 1, replaces "typing engine" under Not implemented)
+## Typing engine (Stage 1)
 `features/typing/typingEngine.js` holds pure functions: session in, new session out.
 `metrics.js` holds formulas; `useTypingSession` connects them to React; components only display.
 Key press -> PracticeSession -> hook -> engine -> new session -> re-render.
@@ -33,3 +29,12 @@ Key press -> PracticeSession -> hook -> engine -> new session -> re-render.
 - `data/library.js` holds 50 original passages; `data/words.js` holds generator words.
 - The engine takes an optional `limitMs`; `tick()` finishes an expired session.
 - `pages/SpeedTest.jsx` reuses `PracticeSession` and `ResultsScreen`.
+
+## Guided Practice (Stage 3)
+- `data/exercises.js` holds exercises; `features/guided/selectExercise.js` finds and skips.
+- `features/keyboard/` holds the layout data and preference rules (no React).
+- `components/keyboard/VirtualKeyboard.jsx` is reusable: pass `nextChar`, `pressed`, `display`, `width`.
+- `PracticeSession` shows a keyboard only when given `renderKeyboard`. The engine is unchanged.
+
+## Not implemented
+Racing, games, assessment, Firebase, database, saved statistics, component tests.
