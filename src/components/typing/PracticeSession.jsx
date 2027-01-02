@@ -3,6 +3,7 @@ import useTypingSession from '../../hooks/useTypingSession.js';
 import TypingText from './TypingText.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
 import formatTime from './formatTime.js';
+import { handleTypingKey } from '../../features/typing/keyHandler.js';
 
 export default function PracticeSession({ text, mode, onRestart, onChooseAnother, limitMs, onFinish, resultProps, renderKeyboard }) {
   const [pressed, setPressed] = useState(null); // last physical key, for the keyboard
@@ -26,10 +27,8 @@ export default function PracticeSession({ text, mode, onRestart, onChooseAnother
   function handleKeyDown(event) {
     const wrong = event.key.length === 1 && event.key !== text[session.typed.length];
     if (renderKeyboard && !paused) setPressed({ code: event.code, wrong });
-    if (event.ctrlKey || event.metaKey || event.altKey) return; // keep browser shortcuts
-    if (event.key === 'Escape') pause();
-    else if (event.key === 'Backspace') { event.preventDefault(); backspace(); }
-    else if (event.key.length === 1) { event.preventDefault(); type(event.key); } // not Shift, Tab...
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    handleTypingKey(event, { type, backspace, pause });
   }
 
   function togglePause() {

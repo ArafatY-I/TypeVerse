@@ -71,6 +71,11 @@ export function backspace(session, now) {
   };
 }
 
+// Start the clock without a key press (used by races)
+export function start(s, now) {
+  return s.status === 'ready' ? { ...s, status: 'running', startedAt: now } : s;
+}
+
 export function pause(session, now) {
   const s = tick(session, now);
   return s.status === 'running' ? { ...s, status: 'paused', savedMs: elapsedMs(s, now) } : s;
