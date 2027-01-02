@@ -4,9 +4,9 @@ import { calculateAccuracy, calculateWpm } from './metrics.js';
 
 export const MODES = { FREE: 'free', CORRECT: 'correct', STRICT: 'strict' };
 
-export function createSession(target, mode = MODES.CORRECT) {
+export function createSession(target, mode = MODES.CORRECT, limitMs = null) {
   return {
-    target, mode,
+    target, mode, limitMs,     // limitMs is null when there is no time limit
     typed: [],           // characters currently on screen
     attempts: 0,         // every counted key press
     mistakes: 0,         // wrong key presses, even if fixed later
@@ -18,8 +18,16 @@ export function createSession(target, mode = MODES.CORRECT) {
   };
 }
 
-export const elapsedMs = (s, now) =>
-  s.savedMs + (s.status === 'running' ? now - s.startedAt : 0);
+export const elapsedMs = (s, now) => {
+  const ms = s.savedMs + (s.status === 'running' ? now - s.startedAt : 0);
+  return s.limitMs ? Math.min(ms, s.limitMs) : ms;
+};
+
+// Finish the session if its time limit has run out
+export function tick(s, now) {
+  const expired = s.limitMs && s.status === 'running' && elapsedMs(s, now) >= s.limitMs;
+  return expired ? { ...s, status: 'finished', savedMs: s.limitMs } : s;
+}
 
 const canType = (s) => s.status === 'ready' || s.status === 'running';
 
@@ -28,7 +36,8 @@ const hasWrongLast = (s) => {
   return i >= 0 && s.typed[i] !== s.target[i];
 };
 
-export function typeChar(s, char, now) {
+export function typeChar(session, char, now) {
+  const s = tick(session, now); // a key pressed after time is up does not count
   if (!canType(s) || s.typed.length >= s.target.length) return s;
   // Correct-before-continuing: ignore keys until the mistake is removed
   if (s.mode === MODES.CORRECT && hasWrongLast(s)) return s;
@@ -51,7 +60,8 @@ export function typeChar(s, char, now) {
   return done ? { ...next, status: 'finished', savedMs: elapsedMs(next, now) } : next;
 }
 
-export function backspace(s) {
+export function backspace(session, now) {
+  const s = tick(session, now);
   if (!canType(s) || s.typed.length === 0) return s;
   return {
     ...s,
@@ -61,7 +71,8 @@ export function backspace(s) {
   };
 }
 
-export function pause(s, now) {
+export function pause(session, now) {
+  const s = tick(session, now);
   return s.status === 'running' ? { ...s, status: 'paused', savedMs: elapsedMs(s, now) } : s;
 }
 
@@ -73,8 +84,15 @@ export function resume(s, now) {
 export function getStats(s, now) {
   const ms = elapsedMs(s, now);
   const matching = s.typed.filter((char, i) => char === s.target[i]).length;
+  // A word counts when you have reached its end and every letter matches
+  let end = 0;
+  const words = s.target.split(' ').filter((word) => {
+    const start = end;
+    end += word.length + 1;
+    return s.typed.length >= end - 1 && s.typed.slice(start, end - 1).join('') === word;
+  }).length;
   return {
-    ms,
+    ms, words, chars: matching,
     wpm: Math.round(calculateWpm(matching, ms)),
     accuracy: Math.floor(calculateAccuracy(s.attempts - s.mistakes, s.attempts)),
     errors: s.mistakes,

@@ -10,7 +10,7 @@
 - Dashboard: Quick Practice, progress, daily goal, games, recent activity.
 - Empty states, never fake statistics.
 
-## Planned features (Free Practice is implemented)
+## Planned features (Free Practice and Speed Test are implemented)
 Guided Practice, Free Practice, Speed Test, Game Mode, Computer Racing, Skill Assessment,
 Progress and Statistics, Google Authentication, cloud-synced progress, XP, ranks, achievements, daily goals.
 Online multiplayer: shown as Coming Soon in Version 1.
@@ -18,9 +18,10 @@ Online multiplayer: shown as Coming Soon in Version 1.
 ## Implemented
 Navigation shell, placeholder pages, theme toggle, responsive layout.
 Free Practice: 3 passages, custom text, three mistake modes, pause, live stats, results (nothing saved).
+Speed Test: time, word-count and passage formats; generated, curated (50) and custom text; manual or adaptive difficulty.
 
 ## To be decided
-Lesson curriculum; WPM and accuracy formulas; test durations; text sources; game designs;
+Lesson curriculum; WPM and accuracy formulas; game designs;
 XP and rank rules; what guests can do without signing in.
 
 ## Staged plan (order is proposed, not yet confirmed)

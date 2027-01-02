@@ -17,3 +17,8 @@ Router library later? Test tool (e.g. Vitest)? Firestore data model; hosting pro
 - Engine is pure JavaScript, tested with Node's test runner (no new packages).
 - Keys are read with onKeyDown on a focusable box; desktop keyboards only.
 - Nothing is saved; progress will be account-based later.
+
+## Stage 2
+- Free Flow is the Speed Test default. The timer starts on the first key and stops while paused.
+- Adaptive level uses the last 2-3 results in memory; it never changes duration or word count.
+- Short text is repeated to fill timed and word-count tests.
