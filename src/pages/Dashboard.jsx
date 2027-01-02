@@ -7,7 +7,7 @@ export default function Dashboard() {
       <QuickPractice />
       <div className="grid">
         <Card title="Progress overview" color="cyan">
-          <p>No progress yet. Results will appear here once typing practice is built.</p>
+          <p>No progress yet. Saving results is not built yet.</p>
         </Card>
         <Card title="Daily goal" color="green">
           <p>No goal set. Daily goals are planned.</p>
@@ -17,7 +17,7 @@ export default function Dashboard() {
           <a href="#games">View games</a>
         </Card>
         <Card title="Recent activity" color="orange">
-          <p>Nothing here yet. Your sessions will be listed after you can practise.</p>
+          <p>Nothing here yet. Session history is not built yet.</p>
         </Card>
       </div>
     </>

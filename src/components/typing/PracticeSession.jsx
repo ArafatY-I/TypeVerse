@@ -1,0 +1,60 @@
+import { useEffect, useRef } from 'react';
+import useTypingSession from '../../hooks/useTypingSession.js';
+import TypingText from './TypingText.jsx';
+import ResultsScreen from './ResultsScreen.jsx';
+import formatTime from './formatTime.js';
+
+export default function PracticeSession({ text, mode, onRestart, onChooseAnother }) {
+  const { session, stats, type, backspace, pause, resume } = useTypingSession(text, mode);
+  const boxRef = useRef(null);
+  const paused = session.status === 'paused';
+
+  // Focus the typing box, unless the person is still using a dropdown
+  useEffect(() => {
+    if (document.activeElement?.tagName !== 'SELECT') boxRef.current?.focus();
+  }, []);
+
+  function handleKeyDown(event) {
+    if (event.ctrlKey || event.metaKey || event.altKey) return; // keep browser shortcuts
+    if (event.key === 'Escape') pause();
+    else if (event.key === 'Backspace') { event.preventDefault(); backspace(); }
+    else if (event.key.length === 1) { event.preventDefault(); type(event.key); } // not Shift, Tab...
+  }
+
+  function togglePause() {
+    if (paused) { resume(); boxRef.current.focus(); } else pause();
+  }
+
+  if (session.status === 'finished') {
+    return <ResultsScreen stats={stats} mode={mode} onRetry={onRestart} onChooseAnother={onChooseAnother} />;
+  }
+
+  return (
+    <>
+      <dl className="stats">
+        <div><dt>WPM</dt><dd>{stats.ms < 1000 ? '-' : stats.wpm}</dd></div>
+        <div><dt>Accuracy</dt><dd>{stats.accuracy}%</dd></div>
+        <div><dt>Errors</dt><dd>{stats.errors}</dd></div>
+        <div><dt>Time</dt><dd>{formatTime(stats.ms)}</dd></div>
+        <div><dt>Progress</dt><dd>{stats.progress}%</dd></div>
+      </dl>
+      <progress max="100" value={stats.progress} aria-label="Completion" />
+      <div ref={boxRef} tabIndex={0} role="textbox" aria-label={`Type this text: ${text}`}
+        className={`typing-box ${session.rejected ? 'rejected' : ''}`} onKeyDown={handleKeyDown}>
+        <TypingText target={text} typed={session.typed} />
+      </div>
+      <p role="status" className="hint">
+        {paused ? 'Paused. Press Resume to continue.'
+          : session.rejected ? 'Wrong key. Try again.'
+          : 'Click the text and type. Esc pauses.'}
+      </p>
+      <div className="controls">
+        <button type="button" onClick={togglePause} disabled={session.status === 'ready'}>
+          {paused ? 'Resume' : 'Pause'}
+        </button>
+        <button type="button" onClick={onRestart}>Restart</button>
+        <a href="#dashboard">Exit to dashboard</a>
+      </div>
+    </>
+  );
+}

@@ -1,10 +1,14 @@
 # Progress
 
-## Done (Stage 0)
-Project setup, docs, dashboard shell, navigation, theme toggle, responsive layout, placeholders.
+## Done
+Stage 0: foundation. Stage 1: typing engine, Free Practice, dashboard link, engine tests.
 
 ## Not implemented
-Every typing feature, accounts, cloud sync, statistics, XP, games, settings.
+Speed Test, Guided Practice, assessment, games, racing, accounts, sync, statistics history, XP, settings.
+
+## Known limitations
+No touch or IME input. No auto-pause when the window loses focus. Free flow ends on the last
+character, even if wrong. Leaving the page discards the session. No component tests.
 
 ## Next
-Stage 1: typing engine + Free Practice. First step: compare typed characters with a target sentence.
+Stage 2: Speed Test.

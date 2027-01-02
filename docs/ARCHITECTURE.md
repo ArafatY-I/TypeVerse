@@ -17,3 +17,13 @@ State: local React state; theme saved in localStorage.
 ## Not implemented
 Typing engine, racing, Firebase, database, statistics, automated tests.
 Planned: typing logic will live apart from UI components so it can be tested.
+
+## Typing engine (Stage 1, replaces "typing engine" under Not implemented)
+`features/typing/typingEngine.js` holds pure functions: session in, new session out.
+`metrics.js` holds formulas; `useTypingSession` connects them to React; components only display.
+Key press -> PracticeSession -> hook -> engine -> new session -> re-render.
+
+- WPM = currently matching characters / 5 / minutes (0 if no time has passed)
+- Accuracy = correct attempts / all attempts x 100, rounded down (100 before typing)
+- Errors = wrong attempts; uncorrected = characters still wrong; corrected = wrong characters erased
+- Keys ignored while blocked in correct mode are not attempts. Paused time is excluded.

@@ -11,3 +11,9 @@ no direct pushes to main; few dependencies.
 
 ## Still to be decided
 Router library later? Test tool (e.g. Vitest)? Firestore data model; hosting provider.
+
+## Stage 1
+- Correct Before Continuing is the Free Practice default.
+- Engine is pure JavaScript, tested with Node's test runner (no new packages).
+- Keys are read with onKeyDown on a focusable box; desktop keyboards only.
+- Nothing is saved; progress will be account-based later.
