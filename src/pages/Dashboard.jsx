@@ -1,4 +1,5 @@
 import Card from '../components/ui/Card.jsx';
+import HistorySummary from '../components/dashboard/HistorySummary.jsx';
 import QuickPractice from '../components/dashboard/QuickPractice.jsx';
 
 export default function Dashboard() {
@@ -6,9 +7,6 @@ export default function Dashboard() {
     <>
       <QuickPractice />
       <div className="grid">
-        <Card title="Progress overview" color="cyan">
-          <p>No progress yet. Saving results is not built yet.</p>
-        </Card>
         <Card title="Daily goal" color="green">
           <p>No goal set. Daily goals are planned.</p>
         </Card>
@@ -16,9 +14,7 @@ export default function Dashboard() {
           <p>Games are planned. Online multiplayer is Coming Soon.</p>
           <a href="#racing">Race the computer</a>
         </Card>
-        <Card title="Recent activity" color="orange">
-          <p>Nothing here yet. Session history is not built yet.</p>
-        </Card>
+        <HistorySummary />
       </div>
     </>
   );

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import formatTime from './formatTime.js';
 
 export default function ResultsScreen({ stats, mode, onRetry, onChooseAnother,
-  title = 'Passage complete', chooseLabel = 'Choose another text', details = [], showCounts }) {
+  title = 'Passage complete', chooseLabel = 'Choose another text', details = [], showCounts, footer }) {
   // Focus the heading, not a button: a late Space key must not restart the test
   const headingRef = useRef(null);
   useEffect(() => headingRef.current.focus(), []);
@@ -21,6 +21,7 @@ export default function ResultsScreen({ stats, mode, onRetry, onChooseAnother,
         {showCounts && <div><dt>Characters</dt><dd>{stats.chars}</dd></div>}
         {details.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
       </dl>
+      {footer}
       <div className="controls">
         <button type="button" onClick={onRetry}>Try again</button>
         <button type="button" onClick={onChooseAnother}>{chooseLabel}</button>

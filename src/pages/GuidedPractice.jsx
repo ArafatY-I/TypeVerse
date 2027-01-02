@@ -48,6 +48,7 @@ export default function GuidedPractice() {
       </div>
       <PracticeSession key={attempt} text={exercise.text} mode={MODES.STRICT}
         onRestart={() => setAttempt((n) => n + 1)} onChooseAnother={showList}
+        history={{ mode: 'guided', details: { title: exercise.title, category: exercise.category } }}
         resultProps={{ title: 'Exercise complete', chooseLabel: 'Choose another exercise' }}
         renderKeyboard={(keys) => <VirtualKeyboard {...keys} {...prefs} />} />
       <KeyboardSettings prefs={prefs} onChange={updatePrefs} />

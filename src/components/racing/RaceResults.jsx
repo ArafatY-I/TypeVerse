@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import formatTime from '../typing/formatTime.js';
 import { ordinal } from '../../features/racing/race.js';
 
-export default function RaceResults({ stats, standings, onAgain, onChangeDifficulty, onLeave }) {
+export default function RaceResults({ stats, standings, onAgain, onChangeDifficulty, onLeave, footer }) {
   const headingRef = useRef(null);
   useEffect(() => headingRef.current.focus(), []); // a late Space must not press a button
   const you = standings.find((r) => r.isPlayer);
@@ -15,6 +15,7 @@ export default function RaceResults({ stats, standings, onAgain, onChangeDifficu
         <div><dt>Accuracy</dt><dd>{stats.accuracy}%</dd></div>
         <div><dt>Time</dt><dd>{(stats.ms / 1000).toFixed(1)}s</dd></div>
       </dl>
+      {footer}
       <ol className="standings">
         {standings.map((r) => (
           <li key={r.name} className={`${r.color} ${r.isPlayer ? 'player' : ''}`}>

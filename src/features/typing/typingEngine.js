@@ -11,6 +11,7 @@ export function createSession(target, mode = MODES.CORRECT, limitMs = null) {
     attempts: 0,         // every counted key press
     mistakes: 0,         // wrong key presses, even if fixed later
     corrected: 0,        // wrong characters removed with Backspace
+    keys: {},            // per expected key: attempts, correct, incorrect
     rejected: false,     // strict mode: was the last key refused?
     status: 'ready',     // ready -> running <-> paused -> finished
     startedAt: null,     // start of the current running stretch
@@ -44,8 +45,17 @@ export function typeChar(session, char, now) {
 
   const correct = char === s.target[s.typed.length];
   const refused = !correct && s.mode === MODES.STRICT;
+  // Results belong to the key that was EXPECTED; A and a are the same key
+  const expected = s.target[s.typed.length];
+  const name = expected === ' ' ? 'Space' : expected.toLowerCase();
+  const before = s.keys[name] ?? { attempts: 0, correct: 0, incorrect: 0 };
+  const keys = { ...s.keys, [name]: {
+    attempts: before.attempts + 1,
+    correct: before.correct + (correct ? 1 : 0),
+    incorrect: before.incorrect + (correct ? 0 : 1),
+  } };
   const next = {
-    ...s,
+    ...s, keys,
     typed: refused ? s.typed : [...s.typed, char],
     attempts: s.attempts + 1,
     mistakes: s.mistakes + (correct ? 0 : 1),
@@ -98,6 +108,7 @@ export function getStats(s, now) {
   }).length;
   return {
     ms, words, chars: matching,
+    attempts: s.attempts, keys: s.keys, textLength: s.target.length,
     wpm: Math.round(calculateWpm(matching, ms)),
     accuracy: Math.floor(calculateAccuracy(s.attempts - s.mistakes, s.attempts)),
     errors: s.mistakes,

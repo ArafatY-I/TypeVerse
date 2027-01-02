@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import useTypingSession from '../../hooks/useTypingSession.js';
 import TypingText from '../typing/TypingText.jsx';
+import SaveStatus from '../history/SaveStatus.jsx';
 import RaceTrack from './RaceTrack.jsx';
 import RaceResults from './RaceResults.jsx';
 import { handleTypingKey } from '../../features/typing/keyHandler.js';
 import { charsAt } from '../../features/racing/opponents.js';
 import { COUNTDOWN_MS, countdownLabel, finalStandings, livePosition, ordinal } from '../../features/racing/race.js';
 
-export default function RaceSession({ text, mode, opponents, onFinish, ...resultActions }) {
-  const { session, stats, start, type, backspace, pause, resume } = useTypingSession(text, mode);
+export default function RaceSession({ text, mode, opponents, level, onFinish, ...resultActions }) {
+  const { id, session, stats, start, type, backspace, pause, resume } = useTypingSession(text, mode);
   const [countdown, setCountdown] = useState(countdownLabel(0));
   const boxRef = useRef(null);
   const waiting = session.status === 'ready';
@@ -31,7 +32,10 @@ export default function RaceSession({ text, mode, opponents, onFinish, ...result
   }, [session.status]);
 
   if (session.status === 'finished') {
-    return <RaceResults stats={stats} standings={finalStandings(stats, opponents, text.length)} {...resultActions} />;
+    const standings = finalStandings(stats, opponents, text.length);
+    const details = { opponents: level, position: standings.find((r) => r.isPlayer).position };
+    return <RaceResults stats={stats} standings={standings} {...resultActions}
+      footer={<SaveStatus id={id} mode="racing" stats={stats} details={details} />} />;
   }
 
   const racers = [
