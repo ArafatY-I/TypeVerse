@@ -27,3 +27,9 @@ Key press -> PracticeSession -> hook -> engine -> new session -> re-render.
 - Accuracy = correct attempts / all attempts x 100, rounded down (100 before typing)
 - Errors = wrong attempts; uncorrected = characters still wrong; corrected = wrong characters erased
 - Keys ignored while blocked in correct mode are not attempts. Paused time is excluded.
+
+## Speed Test (Stage 2)
+- `features/speed/buildText.js` makes the target text; `difficulty.js` picks the level.
+- `data/library.js` holds 50 original passages; `data/words.js` holds generator words.
+- The engine takes an optional `limitMs`; `tick()` finishes an expired session.
+- `pages/SpeedTest.jsx` reuses `PracticeSession` and `ResultsScreen`.

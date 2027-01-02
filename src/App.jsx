@@ -2,6 +2,7 @@ import Sidebar from './components/layout/Sidebar.jsx';
 import TopNav from './components/layout/TopNav.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import FreePractice from './pages/FreePractice.jsx';
+import SpeedTest from './pages/SpeedTest.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import useHashPage from './hooks/useHashPage.js';
 import useTheme from './hooks/useTheme.js';
@@ -19,6 +20,7 @@ export default function App() {
       <main className="content">
         {page.id === 'dashboard' ? <Dashboard />
           : page.id === 'free' ? <FreePractice />
+          : page.id === 'speed' ? <SpeedTest />
           : <PlaceholderPage page={page} />}
       </main>
     </div>
