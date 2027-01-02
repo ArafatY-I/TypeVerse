@@ -1,6 +1,7 @@
 import Sidebar from './components/layout/Sidebar.jsx';
 import TopNav from './components/layout/TopNav.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import FreePractice from './pages/FreePractice.jsx';
 import PlaceholderPage from './pages/PlaceholderPage.jsx';
 import useHashPage from './hooks/useHashPage.js';
 import useTheme from './hooks/useTheme.js';
@@ -16,7 +17,9 @@ export default function App() {
       <TopNav theme={theme} onToggleTheme={toggleTheme} />
       <Sidebar activeId={page.id} />
       <main className="content">
-        {page.id === 'dashboard' ? <Dashboard /> : <PlaceholderPage page={page} />}
+        {page.id === 'dashboard' ? <Dashboard />
+          : page.id === 'free' ? <FreePractice />
+          : <PlaceholderPage page={page} />}
       </main>
     </div>
   );
