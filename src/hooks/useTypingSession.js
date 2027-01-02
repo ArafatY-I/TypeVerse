@@ -26,6 +26,7 @@ export default function useTypingSession(target, mode, limitMs) {
   return {
     session,
     stats: engine.getStats(session, Math.max(now, session.startedAt ?? 0)),
+    start: () => apply(engine.start),
     type: (char) => apply(engine.typeChar, char),
     backspace: () => apply(engine.backspace),
     pause: () => apply(engine.pause),

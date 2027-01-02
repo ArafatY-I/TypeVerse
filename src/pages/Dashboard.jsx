@@ -13,8 +13,8 @@ export default function Dashboard() {
           <p>No goal set. Daily goals are planned.</p>
         </Card>
         <Card title="Games" color="pink">
-          <p>Games and Computer Racing are planned. Online multiplayer is Coming Soon.</p>
-          <a href="#games">View games</a>
+          <p>Games are planned. Online multiplayer is Coming Soon.</p>
+          <a href="#racing">Race the computer</a>
         </Card>
         <Card title="Recent activity" color="orange">
           <p>Nothing here yet. Session history is not built yet.</p>

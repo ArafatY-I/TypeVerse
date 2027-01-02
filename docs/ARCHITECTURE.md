@@ -37,4 +37,12 @@ Key press -> PracticeSession -> hook -> engine -> new session -> re-render.
 - `PracticeSession` shows a keyboard only when given `renderKeyboard`. The engine is unchanged.
 
 ## Not implemented
-Racing, games, assessment, Firebase, database, saved statistics, component tests.
+Online multiplayer, games, assessment, Firebase, database, saved statistics, component tests.
+
+## Computer Racing (Stage 4)
+- `features/racing/opponents.js` plans each opponent's race from a seed: every 5 characters the
+  speed varies up to 20%, with an 8% chance of a 0.3-1 s "mistake" stop. `charsAt(opponent, ms)` reads it.
+- Levels: 20/40/60/90 WPM (drivers x0.85, x1, x1.12). Auto averages your last 3 races (needs 2).
+- The race clock is the engine's clock (`start()` at GO), so pausing also freezes opponents.
+- `features/racing/race.js`: countdown, passage choice, positions, standings.
+- `features/typing/keyHandler.js` is shared by practice and racing.

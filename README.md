@@ -1,7 +1,7 @@
 # TypeVerse
 A colourful typing improvement platform (React, JavaScript, Vite, CSS).
 
-**Status:** Stage 3. Guided Practice, Free Practice and Speed Test work; other features are placeholders. Run tests with `npm test`.
+**Status:** Stage 4. Guided Practice, Free Practice, Speed Test and Computer Racing work; other features are placeholders. Run tests with `npm test`.
 
 ## Run locally
 Needs a recent Node.js (see `engines` in `node_modules/vite/package.json`).
