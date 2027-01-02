@@ -39,6 +39,11 @@ export default function SpeedTest() {
         <TestSetup settings={settings} onChange={setSettings} level={settings.level} onStart={start} />
       ) : (
         <PracticeSession key={attempt} text={test.text} mode={test.mode} onFinish={finish}
+          history={{ mode: 'speed', details: {
+            format: test.format, target: test.format === 'passage' ? null : test.amount,
+            difficulty: test.source === 'custom' ? null : test.level,
+            category: test.source === 'curated' ? test.category : null, source: test.source,
+          } }}
           limitMs={test.format === 'time' ? test.amount * 1000 : null}
           onRestart={() => setAttempt((n) => n + 1)} onChooseAnother={() => setTest(null)}
           resultProps={{

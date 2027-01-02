@@ -43,7 +43,8 @@ export default function FreePractice() {
           onClick={() => choose(normalizeText(draft).slice(0, MAX_LENGTH))}>Practise this text</button>
       </details>
       {/* A new key throws away the old session and starts a fresh one */}
-      <PracticeSession key={attempt} text={text} mode={mode} onRestart={restart} onChooseAnother={nextPassage} />
+      <PracticeSession key={attempt} text={text} mode={mode} onRestart={restart} onChooseAnother={nextPassage}
+        history={{ mode: 'free', details: { title: passages[index]?.title ?? 'Custom text' } }} />
     </div>
   );
 }

@@ -30,7 +30,7 @@ export default function ComputerRacing() {
     const seed = Math.floor(Math.random() * 2 ** 32);
     setPassage(chosen);
     setRecent((list) => [...list, ...chosen.parts].slice(-4));
-    setRace({ id: seed, text: chosen.text, mode: settings.mode,
+    setRace({ id: seed, level: settings.opponents, text: chosen.text, mode: settings.mode,
       opponents: createOpponents(settings.opponents, chosen.text.length, seed, wpms) });
   }
 
@@ -44,7 +44,7 @@ export default function ComputerRacing() {
     <div className="practice racing">
       <h1>Computer Racing</h1>
       {race ? (
-        <RaceSession key={race.id} text={race.text} mode={race.mode} opponents={race.opponents}
+        <RaceSession key={race.id} text={race.text} mode={race.mode} opponents={race.opponents} level={race.level}
           onFinish={(stats) => setWpms((list) => [...list, stats.wpm])}
           onAgain={() => startRace(newPassage())}
           onChangeDifficulty={() => leave(true)} onLeave={() => leave(false)} />

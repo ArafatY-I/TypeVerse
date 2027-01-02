@@ -22,3 +22,7 @@ Router library later? Test tool (e.g. Vitest)? Firestore data model; hosting pro
 - Free Flow is the Speed Test default. The timer starts on the first key and stops while paused.
 - Adaptive level uses the last 2-3 results in memory; it never changes duration or word count.
 - Short text is repeated to fill timed and word-count tests.
+
+## Stage 5
+- History lives in IndexedDB on this device; localStorage is only for visual preferences.
+- Guests need no account. Cloud sync waits for Firebase.

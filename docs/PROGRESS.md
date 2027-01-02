@@ -1,15 +1,15 @@
 # Progress
 
 ## Done
-Stages 0-4: foundation, Free Practice, Speed Test, Guided Practice, Computer Racing.
+Stages 0-5: foundation, four practice modes, saved results and Statistics.
 
 ## Not implemented
-Online multiplayer, assessment, games, accounts, sync, saved statistics, XP, settings.
-The virtual keyboard is only in Guided Practice.
+Skill Assessment, Firebase, cloud sync, sign-in, XP, ranks, achievements, daily goals, games, multiplayer.
 
 ## Known limitations
-Physical keyboard only. Passages are short. Auto and recent passages reset when leaving the page.
-No auto-pause on window blur (a race keeps running). No component tests.
+History is per browser and origin; clearing site data removes it. No import. Other open tabs
+refresh only when revisited. All records are read into memory. Leaving during a save is untested.
+Physical keyboard only. No component tests; IndexedDB code is checked in the browser, not by npm test.
 
 ## Next
-Stage 5: saved results + Statistics (proposed).
+Stage 6: Skill Assessment (proposed).

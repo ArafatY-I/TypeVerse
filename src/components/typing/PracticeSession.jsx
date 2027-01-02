@@ -2,12 +2,13 @@ import { useEffect, useRef, useState } from 'react';
 import useTypingSession from '../../hooks/useTypingSession.js';
 import TypingText from './TypingText.jsx';
 import ResultsScreen from './ResultsScreen.jsx';
+import SaveStatus from '../history/SaveStatus.jsx';
 import formatTime from './formatTime.js';
 import { handleTypingKey } from '../../features/typing/keyHandler.js';
 
-export default function PracticeSession({ text, mode, onRestart, onChooseAnother, limitMs, onFinish, resultProps, renderKeyboard }) {
+export default function PracticeSession({ text, mode, onRestart, onChooseAnother, limitMs, onFinish, resultProps, renderKeyboard, history }) {
   const [pressed, setPressed] = useState(null); // last physical key, for the keyboard
-  const { session, stats, type, backspace, pause, resume } = useTypingSession(text, mode, limitMs);
+  const { id, session, stats, type, backspace, pause, resume } = useTypingSession(text, mode, limitMs);
   const boxRef = useRef(null);
   const paused = session.status === 'paused';
 
@@ -36,7 +37,8 @@ export default function PracticeSession({ text, mode, onRestart, onChooseAnother
   }
 
   if (session.status === 'finished') {
-    return <ResultsScreen stats={stats} mode={mode} onRetry={onRestart} onChooseAnother={onChooseAnother} {...resultProps} />;
+    return <ResultsScreen stats={stats} mode={mode} onRetry={onRestart} onChooseAnother={onChooseAnother} {...resultProps}
+      footer={<SaveStatus id={id} stats={stats} {...history} />} />;
   }
 
   return (

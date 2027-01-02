@@ -37,7 +37,7 @@ Key press -> PracticeSession -> hook -> engine -> new session -> re-render.
 - `PracticeSession` shows a keyboard only when given `renderKeyboard`. The engine is unchanged.
 
 ## Not implemented
-Online multiplayer, games, assessment, Firebase, database, saved statistics, component tests.
+Online multiplayer, games, assessment, Firebase, cloud database, component tests.
 
 ## Computer Racing (Stage 4)
 - `features/racing/opponents.js` plans each opponent's race from a seed: every 5 characters the
@@ -46,3 +46,12 @@ Online multiplayer, games, assessment, Firebase, database, saved statistics, com
 - The race clock is the engine's clock (`start()` at GO), so pausing also freezes opponents.
 - `features/racing/race.js`: countdown, passage choice, positions, standings.
 - `features/typing/keyHandler.js` is shared by practice and racing.
+
+## Saved history and statistics (Stage 5)
+- Flow: results screen -> `SaveStatus` -> `createRecord` -> repository -> IndexedDB.
+- IndexedDB `typeverse` version 1, store `sessions` (key `id`, indexes `completedAt`, `mode`).
+- `database.js` is the only IndexedDB code; another backend needs `add`, `getAll`, `clear`.
+- Each attempt has one id and `add()` refuses repeats. Passage text is never stored.
+- Overall WPM = all correct characters / 5 / all active minutes. Accuracy = all correct / all attempts.
+- Per key: results count against the expected key (lowercased; "Space"). Ignored keys are not counted.
+- Strong/weak keys need 10 attempts. Days use local time.
